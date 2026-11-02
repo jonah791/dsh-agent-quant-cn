@@ -104,7 +104,7 @@ export function apply(ctx: Context, config: Config): void {
         'password',
         '-Force',
       ],
-      { encoding: 'utf-8', timeout: 30_000 },
+      { encoding: 'utf-8', timeout: 30_000, windowsHide: true },
     )
     if (p.error) return { value: null, error: `无法启动 powershell：${String(p.error)}` }
     if (p.status !== 0) {
@@ -131,6 +131,8 @@ export function apply(ctx: Context, config: Config): void {
         encoding: 'utf-8',
         timeout: config.timeoutMs,
         maxBuffer: 8 * 1024 * 1024,
+        // 控制台程序：不隐藏就每次 CTP 体检闪一个 python 窗口
+        windowsHide: true,
         env: {
           ...process.env,
           CTP_USER_7X24: config.ctpUser,
