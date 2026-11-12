@@ -161,6 +161,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.tools.register(
     defineTool({
       name: 'quant_ctp_status',
+      deferLoading: true,
       description:
         'CTP 模拟盘体检：交易前置登录 + 结算确认 + 资金与持仓。'
         + '这是「我方系统能否接上国内期货模拟环境」的判据工具。'
@@ -209,6 +210,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.tools.register(
     defineTool({
       name: 'quant_ctp_account',
+      deferLoading: true,
       description:
         'CTP 模拟盘的资金与持仓明细（比 quant_ctp_status 更聚焦账户，不做连接体检）。'
         + `\n契约：${CTP_CLI_CONTRACT}`,
